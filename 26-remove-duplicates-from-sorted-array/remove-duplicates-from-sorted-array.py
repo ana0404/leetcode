@@ -1,9 +1,17 @@
 class Solution:
     def removeDuplicates(self, nums: List[int]) -> int:
-        slow = 0 
-        for fast in range(1,len(nums)):
-            if nums[fast]!= nums[slow]:
-                slow+= 1
-                nums[slow] = nums[fast]
-        return slow + 1
+        result = []
+        for i in range(len(nums)-1):
+            if nums[i] != nums[i+1]:
+                result.append(nums[i])
+                
+                # result.append(nums[i]+1)
+        result.append(nums[-1])
+        # print(i,nums[i],nums[i+1],result) 
+        for j in range(len(result)):
+            nums[j] = result[j]
+        return len(result) 
+            
+       
+
         
