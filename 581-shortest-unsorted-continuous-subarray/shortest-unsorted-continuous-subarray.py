@@ -1,20 +1,27 @@
 class Solution:
     def findUnsortedSubarray(self, nums: list[int]) -> int:
-        l = 0
-        r = len(nums)-1
-        s = sorted(nums)
-        n = len(nums)
+     
 
         
 
-        while l<n and nums[l] == s[l]:
-            l+=1
-            
+        n = len(nums)
+        max_seen = float('-inf')   # smaller than any number
+        min_seen = float('inf')    # bigger than any number
+        end = -1
+        start = 0
 
-        if l ==n:
-            return 0
+        for i in range(n):
+            # left -> right: find the right edge
+            if nums[i] < max_seen:
+                end = i
+            else:
+                max_seen = nums[i]
 
-        while r>0 and nums[r] == s[r]:
-            r-=1
-            
-        return r-l+1
+            # right -> left: find the left edge
+            j = n - 1 - i
+            if nums[j] > min_seen:
+                start = j
+            else:
+                min_seen = nums[j]
+
+        return end - start + 1
