@@ -13,6 +13,9 @@ class Solution:
             if curr < 0 :
                 curr = 0
             
-            l = l+1
+                l = l+1
+        
+        sub = nums[l:r + 1]
+        print("subarray:", sub, "| elements:", len(sub))
         return best
         
